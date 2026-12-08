@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>ONLY FLIX — Films, séries & plus</title>
+<style>
+:root{--bg:#080b14;--panel:#111827;--panel2:#182235;--text:#f5f7fb;--muted:#9ba8bc;--accent:#20c7e8;--gold:#f5c451;--line:#263248}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#080b14ed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:24px}.logo{font-size:23px;font-weight:950;letter-spacing:1px;white-space:nowrap}.logo span{color:var(--accent)}nav{display:flex;gap:18px;flex:1}nav a{color:#cbd5e1;text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}.right{display:flex;align-items:center;gap:10px}.search{width:min(230px,25vw);background:#141d2d;border:1px solid var(--line);color:white;border-radius:22px;padding:10px 14px;outline:none}.btn{border:0;border-radius:22px;padding:10px 17px;font-weight:800;background:var(--accent);color:#041018}.btn.secondary{background:#1c2940;color:#e9f3ff;border:1px solid #34445f}.btn.gold{background:var(--gold);color:#201600}
+main{max-width:1200px;margin:auto;padding:0 22px 60px}.hero{margin:25px 0 35px;min-height:350px;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:end;background:linear-gradient(90deg,#07101d 0%,#07101ddd 42%,#07101d22 100%),url('https://images.unsplash.com/photo-1489599849927-2ee91 ಸಾಲ') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,#20c7e833,transparent 35%)}.hero-content{position:relative;padding:clamp(24px,5vw,55px);max-width:650px}.eyebrow{color:var(--accent);font-weight:900;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.hero p{color:#c6d0df;max-width:520px;line-height:1.6}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.notice{background:#102235;border:1px solid #1c5267;color:#c6eefa;border-radius:12px;padding:12px 15px;font-size:13px;line-height:1.5;margin-bottom:28px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.chip{border:1px solid var(--line);background:#111a2a;color:#d5deeb;border-radius:20px;padding:8px 14px;white-space:nowrap}.chip.active{background:var(--accent);border-color:var(--accent);color:#041018;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.card{min-width:0;background:var(--panel);border:1px solid #ffffff0d;border-radius:14px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#20c7e866}.poster{aspect-ratio:2/2.8;position:relative;background:linear-gradient(145deg,#263e5a,#101827);display:flex;align-items:center;justify-content:center;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .fallback{font-size:45px;opacity:.8}.tag{position:absolute;top:9px;left:9px;background:#07101ddd;border:1px solid #ffffff22;border-radius:6px;padding:5px 7px;font-size:10px;font-weight:900}.tag.premium{color:var(--gold)}.card-info{padding:11px}.card h3{font-size:14px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:11px}.card button{width:100%;margin-top:10px;padding:8px;border-radius:8px;border:1px solid #34445f;background:#18263b;color:#e8f6ff;font-weight:700}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);font-size:12px;text-align:center}
+.modal{position:fixed;inset:0;z-index:10;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(560px,100%);background:#111a2a;border:1px solid #34445f;border-radius:18px;padding:22px;position:relative}.close{position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:25px}.dialog h2{margin:4px 30px 10px 0}.dialog p{color:#bdc8d8;line-height:1.6}.player-box{background:#05080e;border:1px dashed #42516a;border-radius:12px;min-height:190px;display:grid;place-items:center;text-align:center;padding:20px;color:#aebbd0}.dialog input{width:100%;padding:12px;border-radius:9px;border:1px solid #34445f;background:#0b1220;color:white;margin:6px 0 12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}nav{gap:10px}}@media(max-width:650px){.nav{gap:12px;flex-wrap:wrap}.logo{font-size:20px}nav{order:3;flex-basis:100%;overflow:auto}.right{margin-left:auto}.search{width:135px}.hero{min-height:340px;margin-top:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.section-head h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="logo">ONLY <span>FLIX</span> ✦</div>
+ <nav><a href="#accueil">Accueil</a><a href="#catalogue">Films & séries</a><a href="#catalogue" data-kind="Anime">Anime</a><a href="#catalogue" data-kind="Documentaire">Documentaires</a></nav>
+ <div class="right"><input class="search" id="search" placeholder="Rechercher..." aria-label="Rechercher"><button class="btn gold" id="premiumBtn">Premium</button></div>
+</div></header>
+<main id="accueil">
+ <section class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">TON UNIVERS DE DIVERTISSEMENT</div>
+   <h1>Le cinéma.<br>À ton rythme.</h1>
+   <p>Découvre des films, séries, anime et documentaires. Explore notre sélection et retrouve facilement tes prochains favoris.</p>
+   <div class="hero-actions"><button class="btn" onclick="document.querySelector('#catalogue').scrollIntoView({behavior:'smooth'})">Explorer le catalogue</button><button class="btn secondary" id="heroPremium">Découvrir Premium</button></div>
+  </div>
+ </section>
+ <div class="notice"><b>Version de démonstration :</b> ONLY FLIX présente un catalogue d'exemple. Pour diffuser un film, ajoute uniquement une vidéo que tu possèdes, que tu as sous licence ou qui est légalement libre de diffusion. Aucun film commercial protégé n'est fourni ici.</div>
+ <section id="catalogue">
+  <div class="section-head"><div><h2>À découvrir</h2><small id="count">Sélection de démonstration</small></div></div>
+  <div class="filters" id="filters">
+   <button class="chip active" data-filter="Tout">Tout</button><button class="chip" data-filter="Film">Films</button><button class="chip" data-filter="Série">Séries</button><button class="chip" data-filter="Anime">Anime</button><button class="chip" data-filter="Documentaire">Documentaires</button><button class="chip" data-filter="Gratuit">Gratuit</button><button class="chip" data-filter="Premium">Premium</button>
+  </div>
+  <div class="grid" id="grid"></div><div class="empty" id="empty">Aucun résultat. Essaie un autre titre ou une autre catégorie.</div>
+ </section>
+</main>
+<footer>© 2026 ONLY FLIX · Démo indépendante · Les contenus diffusés doivent être autorisés par leurs ayants droit.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><button class="close" id="close">×</button><div id="modalBody"></div></div></div>
+<script>
+const items=[
+ {title:"Big Buck Bunny",kind:"Film",year:"2008",access:"Gratuit",emoji:"🐰",desc:"Court métrage d'animation librement diffusé sous licence Creative Commons. Exemple de contenu pour tester le lecteur.",poster:"https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217"},
+ {title:"Sintel",kind:"Film",year:"2010",access:"Gratuit",emoji:"🐉",desc:"Film d'animation de la Blender Foundation, publié sous licence Creative Commons.",poster:"https://durian.blender.org/wp-content/uploads/2010/05/sintel_poster.jpg"},
+ {title:"Tears of Steel",kind:"Film",year:"2012",access:"Gratuit",emoji:"🤖",desc:"Court métrage de science-fiction de la Blender Foundation. Vérifie les conditions de licence avant toute exploitation commerciale.",poster:"https://mango.blender.org/wp-content/uploads/2013/05/01_thom_celia_bridge.jpg"},
+ {title:"Nature & planète",kind:"Documentaire",year:"Démo",access:"Gratuit",emoji:"🌍",desc:"Emplacement de démonstration pour un documentaire dont tu détiens les droits.",poster:""},
+ {title:"L'univers sauvage",kind:"Documentaire",year:"Démo",access:"Premium",emoji:"🦁",desc:"Exemple de fiche Premium. Ajoute ici ton propre documentaire sous licence.",poster:""},
+ {title:"Aventures animées",kind:"Anime",year:"Démo",access:"Gratuit",emoji:"✨",desc:"Emplacement de démonstration pour un anime que tu es autorisé à diffuser.",poster:""},
+ {title:"Chroniques du futur",kind:"Série",year:"Démo",access:"Premium",emoji:"🚀",desc:"Exemple de série Premium. Ajoute tes épisodes et tes fichiers vidéo autorisés.",poster:""},
+ {title:"Histoires du monde",kind:"Série",year:"Démo",access:"Gratuit",emoji:"🎬",desc:"Exemple de fiche de série gratuite à compléter avec un contenu autorisé.",poster:""},
+ {title:"Le grand voyage",kind:"Film",year:"Démo",access:"Premium",emoji:"🌌",desc:"Fiche de démonstration Premium. Aucun film commercial n'est inclus.",poster:""},
+ {title:"Océans secrets",kind:"Documentaire",year:"Démo",access:"Gratuit",emoji:"🌊",desc:"Emplacement de démonstration pour un documentaire autorisé.",poster:""}
+];
+let active="Tout";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),modal=document.getElementById("modal"),modalBody=document.getElementById("modalBody");
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=items.filter(x=>(active==="Tout"||x.kind===active||x.access===active)&&(`${x.title} ${x.kind} ${x.year}`).toLowerCase().includes(q));
+ grid.innerHTML=shown.map(x=>`<article class="card"><div class="poster">${x.poster?`<img src="${x.poster}" alt="" onerror="this.remove()">`:`<span class="fallback">${x.emoji}</span>`}<span class="tag ${x.access==='Premium'?'premium':''}">${x.access==='Premium'?'✦ PREMIUM':'GRATUIT'}</span></div><div class="card-info"><h3>${x.title}</h3><div class="meta">${x.kind} · ${x.year}</div><button data-title="${x.title.replaceAll('"','&quot;')}">Voir les détails</button></div></article>`).join("");
+ document.getElementById("count").textContent=`${shown.length} titre(s) dans la démo`;
+ document.getElementById("empty").style.display=shown.length?"none":"block";
+ grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openItem(items.find(x=>x.title===b.dataset.title))));
+}
+function openItem(x){
+ modal.classList.add("open");
+ if(x.access==="Premium"){
+  modalBody.innerHTML=`<div class="eyebrow">ONLY FLIX PREMIUM</div><h2>${x.title}</h2><p>${x.desc}</p><p>Cette fiche est réservée aux membres Premium dans la version de démonstration.</p><button class="btn gold" id="demoSubscribe">Découvrir l'accès Premium</button><p class="meta">Le paiement et la gestion des abonnements ne sont pas encore connectés.</p>`;
+  document.getElementById("demoSubscribe").onclick=()=>{modalBody.innerHTML='<h2>Premium bientôt disponible</h2><p>Pour activer les abonnements, il faudra connecter un service de paiement et un serveur sécurisé. Ne collecte pas les coordonnées bancaires dans cette démo.</p>';};
+ }else{
+  modalBody.innerHTML=`<div class="eyebrow">${x.kind.toUpperCase()} · ${x.year}</div><h2>${x.title}</h2><p>${x.desc}</p><div class="player-box"><div><div style="font-size:34px">▶</div><b>Lecteur vidéo à connecter</b><br><small>Ajoute l'URL d'une vidéo autorisée dans le code pour activer la lecture.</small></div></div>`;
+ }
+}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));render();});
+search.addEventListener("input",render);
+document.querySelectorAll("nav a[data-kind]").forEach(a=>a.addEventListener("click",()=>{active=a.dataset.kind;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.filter===active));render();}));
+function premium(){modal.classList.add("open");modalBody.innerHTML='<div class="eyebrow">ONLY FLIX</div><h2>Découvre Premium ✦</h2><p>La formule Premium pourra donner accès à des contenus exclusifs, sans publicité ou en meilleure qualité, selon les droits et les offres que tu mets en place.</p><p><b>Important :</b> les paiements réels nécessitent un fournisseur de paiement, un serveur sécurisé et des conditions d’abonnement claires.</p>';}
+document.getElementById("premiumBtn").onclick=premium;document.getElementById("heroPremium").onclick=premium;
+document.getElementById("close").onclick=()=>modal.classList.remove("open");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+render();
+</script>
+</body></html>
